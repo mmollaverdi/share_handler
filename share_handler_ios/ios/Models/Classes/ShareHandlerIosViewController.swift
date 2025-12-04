@@ -263,8 +263,9 @@ open class ShareHandlerIosViewController: UIViewController {
         let serviceName = intent?.serviceName
         let speakableGroupName = intent?.speakableGroupName
         let subject = content.userInfo?[NSItemProvider.ItemKey.title] as? String
+        let title = content.attributedTitle?.string
 
-        let sharedMedia = SharedMedia.init(attachments: sharedAttachments, conversationIdentifier: conversationIdentifier, content: sharedText.joined(separator: "\n"), subject: subject, speakableGroupName: speakableGroupName?.spokenPhrase, serviceName: serviceName, senderIdentifier: sender?.contactIdentifier ?? sender?.customIdentifier, imageFilePath: nil)
+        let sharedMedia = SharedMedia.init(attachments: sharedAttachments, conversationIdentifier: conversationIdentifier, content: sharedText.joined(separator: "\n"), subject: subject, title: title, speakableGroupName: speakableGroupName?.spokenPhrase, serviceName: serviceName, senderIdentifier: sender?.contactIdentifier ?? sender?.customIdentifier, imageFilePath: nil)
 
         let json = sharedMedia.toJson()
 
