@@ -116,6 +116,12 @@ public class Messages {
       this.subject = setterArg;
     }
 
+    private @Nullable String title;
+    public @Nullable String getTitle() { return title; }
+    public void setTitle(@Nullable String setterArg) {
+      this.title = setterArg;
+    }
+
     private @Nullable String speakableGroupName;
     public @Nullable String getSpeakableGroupName() { return speakableGroupName; }
     public void setSpeakableGroupName(@Nullable String setterArg) {
@@ -161,6 +167,11 @@ public class Messages {
         this.subject = setterArg;
         return this;
       }
+      private @Nullable String title;
+      public @NonNull Builder setTitle(@Nullable String setterArg) {
+        this.title = setterArg;
+        return this;
+      }
       private @Nullable String speakableGroupName;
       public @NonNull Builder setSpeakableGroupName(@Nullable String setterArg) {
         this.speakableGroupName = setterArg;
@@ -187,6 +198,7 @@ public class Messages {
         pigeonReturn.setConversationIdentifier(conversationIdentifier);
         pigeonReturn.setContent(content);
         pigeonReturn.setSubject(subject);
+        pigeonReturn.setTitle(title);
         pigeonReturn.setSpeakableGroupName(speakableGroupName);
         pigeonReturn.setServiceName(serviceName);
         pigeonReturn.setSenderIdentifier(senderIdentifier);
@@ -204,6 +216,7 @@ public class Messages {
       toMapResult.put("conversationIdentifier", conversationIdentifier);
       toMapResult.put("content", content);
       toMapResult.put("subject", subject);
+      toMapResult.put("title", title);
       toMapResult.put("speakableGroupName", speakableGroupName);
       toMapResult.put("serviceName", serviceName);
       toMapResult.put("senderIdentifier", senderIdentifier);
@@ -224,6 +237,8 @@ public class Messages {
       pigeonResult.setContent((String)content);
       Object subject = map.get("subject");
       pigeonResult.setSubject((String)subject);
+      Object title = map.get("title");
+      pigeonResult.setTitle((String)title);
       Object speakableGroupName = map.get("speakableGroupName");
       pigeonResult.setSpeakableGroupName((String)speakableGroupName);
       Object serviceName = map.get("serviceName");

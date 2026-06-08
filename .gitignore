@@ -32,4 +32,5 @@ build/
 .flutter-plugins
 
 example/android/app/bin/
-doc/
+doc/share_handler_android/android/gradle-8.10.2/
+share_handler_android/android/gradle-8.10.2/

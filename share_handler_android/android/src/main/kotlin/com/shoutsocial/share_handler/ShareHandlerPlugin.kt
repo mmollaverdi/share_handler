@@ -183,6 +183,11 @@ class ShareHandlerPlugin : FlutterPlugin, Messages.ShareHandlerApi, EventChannel
       else -> null
     }
 
+    val title: String? = when (intent.action) {
+      Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> intent.getStringExtra(Intent.EXTRA_TITLE)
+      else -> null
+    }
+
     val conversationIdentifier = intent.getStringExtra("android.intent.extra.shortcut.ID")
       ?: intent.getStringExtra("conversationIdentifier")
 
@@ -191,6 +196,7 @@ class ShareHandlerPlugin : FlutterPlugin, Messages.ShareHandlerApi, EventChannel
       attachments?.let { mediaBuilder.setAttachments(it) }
       text?.let { mediaBuilder.setContent(it) }
       subject?.let { mediaBuilder.setSubject(it) }
+      title?.let { mediaBuilder.setTitle(it) }
       conversationIdentifier?.let { mediaBuilder.setConversationIdentifier(it) }
       val media = mediaBuilder.build()
 

@@ -51,6 +51,7 @@ class SharedMedia {
     this.conversationIdentifier,
     this.content,
     this.subject,
+    this.title,
     this.speakableGroupName,
     this.serviceName,
     this.senderIdentifier,
@@ -72,6 +73,9 @@ class SharedMedia {
   /// The subject of the shared content.
   String? subject;
 
+  /// The title of the shared content.
+  String? title;
+
   /// The name of the recipient the content was shared to if specified.
   String? speakableGroupName;
 
@@ -91,6 +95,7 @@ class SharedMedia {
     pigeonMap['conversationIdentifier'] = conversationIdentifier;
     pigeonMap['content'] = content;
     pigeonMap['subject'] = subject;
+    pigeonMap['title'] = title;
     pigeonMap['speakableGroupName'] = speakableGroupName;
     pigeonMap['serviceName'] = serviceName;
     pigeonMap['senderIdentifier'] = senderIdentifier;
@@ -109,6 +114,7 @@ class SharedMedia {
       conversationIdentifier: pigeonMap['conversationIdentifier'] as String?,
       content: pigeonMap['content'] as String?,
       subject: pigeonMap['subject'] as String?,
+      title: pigeonMap['title'] as String?,
       speakableGroupName: pigeonMap['speakableGroupName'] as String?,
       serviceName: pigeonMap['serviceName'] as String?,
       senderIdentifier: pigeonMap['senderIdentifier'] as String?,
